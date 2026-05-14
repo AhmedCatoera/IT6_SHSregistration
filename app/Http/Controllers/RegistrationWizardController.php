@@ -48,6 +48,7 @@ class RegistrationWizardController extends Controller
             'documentTypes' => $documentTypes,
             'tracks' => config('shs.tracks'),
             'strands' => config('shs.strands'),
+            'trackStrands' => config('shs.track_strands'),
             'studentTypes' => config('shs.student_types'),
         ]);
     }
@@ -118,7 +119,13 @@ class RegistrationWizardController extends Controller
             ],
             'grade_level' => ['required', 'integer', 'min:11', 'max:12'],
             'track' => ['required', Rule::in(config('shs.tracks'))],
-            'strand' => ['required', Rule::in(config('shs.strands'))],
+            'strand' => ['required', function ($attribute, $value, $fail) use ($request) {
+                $track = $request->input('track');
+                $allowed = config('shs.track_strands')[$track] ?? [];
+                if (! in_array($value, $allowed)) {
+                    $fail("The selected strand is not valid for the chosen track.");
+                }
+            }],
             'student_type' => ['required', Rule::in(config('shs.student_types'))],
             'username' => ['required', 'string', 'max:255', Rule::unique('accounts', 'username')],
             'password' => ['required', 'string', 'min:8', 'confirmed'],

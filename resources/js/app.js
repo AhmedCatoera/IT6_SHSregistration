@@ -10,6 +10,8 @@ document.addEventListener('alpine:init', () => {
         stepLabels: { 1: 'Personal', 2: 'Academic', 3: 'Guardians', 4: 'Documents', 5: 'Account' },
         lrnExists: false,
         checkLrnUrl: '',
+        selectedTrack: '',
+        selectedStrand: '',
         init() {
             this.checkLrnUrl = this.$el.dataset.checkLrnUrl || '';
             const params = new URLSearchParams(window.location.search);

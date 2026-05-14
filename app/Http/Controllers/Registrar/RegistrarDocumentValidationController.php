@@ -6,8 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Document;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class RegistrarDocumentValidationController extends Controller
 {
@@ -35,7 +35,7 @@ class RegistrarDocumentValidationController extends Controller
         return back()->with('status', 'Document validation saved.');
     }
 
-    public function viewDocument(Document $document): Response
+    public function viewDocument(Document $document): BinaryFileResponse
     {
         abort_if(! $document->file_path || ! Storage::disk('local')->exists($document->file_path), 404);
 

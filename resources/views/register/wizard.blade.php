@@ -134,7 +134,11 @@
                             </div>
                             <div>
                                 <label class="text-sm font-medium text-slate-700">Track *</label>
-                                <select name="track" required class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 sm:text-sm">
+                                <select name="track" required
+                                        x-model="selectedTrack"
+                                        @change="selectedStrand = ''"
+                                        class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 sm:text-sm">
+                                    <option value="">— Select track —</option>
                                     @foreach ($tracks as $t)
                                         <option value="{{ $t }}" @selected(old('track') === $t)>{{ $t }}</option>
                                     @endforeach
@@ -142,11 +146,21 @@
                             </div>
                             <div>
                                 <label class="text-sm font-medium text-slate-700">Strand *</label>
-                                <select name="strand" required class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 sm:text-sm">
-                                    @foreach ($strands as $s)
-                                        <option value="{{ $s }}" @selected(old('strand') === $s)>{{ $s }}</option>
+                                <select name="strand" required
+                                        x-model="selectedStrand"
+                                        :disabled="!selectedTrack"
+                                        class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                                    <option value="">— Select strand —</option>
+                                    @foreach ($trackStrands as $track => $strands)
+                                        @foreach ($strands as $s)
+                                            <option value="{{ $s }}"
+                                                    data-track="{{ $track }}"
+                                                    x-show="selectedTrack === '{{ $track }}'"
+                                                    @selected(old('strand') === $s)>{{ $s }}</option>
+                                        @endforeach
                                     @endforeach
                                 </select>
+                                <p class="mt-1 text-xs text-slate-400" x-show="!selectedTrack">Please select a track first.</p>
                             </div>
                         </div>
 

@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Document;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
@@ -74,7 +74,7 @@ class StudentDocumentController extends Controller
         return back()->with('status', 'Document resubmitted.');
     }
 
-    public function view(Document $document): Response
+    public function view(Document $document): BinaryFileResponse
     {
         $this->authorizeDocument($document);
 
